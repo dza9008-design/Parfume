@@ -1,4 +1,3 @@
-
 const PASS_KEY = "qa_admin_pass";
 let isEdit = false;
 
@@ -10,21 +9,17 @@ function saveProducts(p){ localStorage.setItem("qa_products", JSON.stringify(p))
 const fmt = n => (+n).toLocaleString("fr-DZ") + " دج";
 
 function doLogin(){
-  const v = document.getElementById("passInput").value;
-  if(v === getPass()){
-    sessionStorage.setItem("qa_auth","1");
-    enter();
-  } else {
-    document.getElementById("loginErr").textContent = "⚠️ كلمة المرور غير صحيحة";
-  }
+  sessionStorage.setItem("qa_auth","1");
+  enter();
 }
 function enter(){
-  document.getElementById("loginScreen").style.display = "none";
+  const loginEl = document.getElementById("loginScreen");
+  if(loginEl) loginEl.style.display = "none";
   document.getElementById("app").classList.add("on");
   renderAll();
 }
 function logout(){ sessionStorage.removeItem("qa_auth"); location.reload(); }
-if(sessionStorage.getItem("qa_auth")==="1") enter();
+enter();
 
 function showPage(p, btn){
   document.querySelectorAll(".page").forEach(x=>x.classList.remove("on"));
@@ -158,3 +153,8 @@ function changePass(){
 }
 function clearOrders(){
   if(!confirm("سيتم مسح جميع الطلبات نهائيًا! متأكد؟")) return;
+  saveOrders([]);
+  renderStats();
+  renderOrders();
+  toast("🗑️ تم مسح جميع الطلبات");
+}
